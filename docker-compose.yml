@@ -1,0 +1,22 @@
+services:
+  intervals-connector:
+    # Build locally or pull pre-built image from GitHub Container Registry (GHCR)
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ghcr.io/dreeveapp/dreeve-intervals.icu-connector:latest
+    container_name: dreeve-intervals-connector
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - INTERVALS_API_KEY=${INTERVALS_API_KEY}
+      - INTERVALS_ATHLETE_ID=${INTERVALS_ATHLETE_ID:-0}
+      - INTERVALS_SYNC_SINCE=${INTERVALS_SYNC_SINCE:-}
+      - INTERVALS_SYNC_INTERVAL_MINUTES=${INTERVALS_SYNC_INTERVAL_MINUTES:-30}
+      - INTERVALS_LOOKBACK_DAYS=${INTERVALS_LOOKBACK_DAYS:-7}
+      - INTERVALS_SKIP_SOURCES=${INTERVALS_SKIP_SOURCES:-}
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+    volumes:
+      - ./config:/data/state
+      - ./activities:/data/watch
