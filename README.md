@@ -22,5 +22,5 @@
 
 ## 📖 Documentation
 
-Head over to the [documentation](https://docs.dreeve.app) to get started with the installation and
+Head over to the [documentation](https://docs.dreeve.app/connectors/intervals-icu-connector/) to get started with the installation and
 configuration of this connector.
